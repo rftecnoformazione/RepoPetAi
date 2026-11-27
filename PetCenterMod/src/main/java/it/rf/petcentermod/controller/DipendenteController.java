@@ -23,7 +23,7 @@ public class DipendenteController {
 	@PostMapping("salvaOperatore")
 	public ResponseEntity<DipendenteResponse>salvaOperatore(DipendenteRequest dip)
 	{
-		
+		System.out.print("ciao");
 	
 				return ResponseEntity.ok();
 		
