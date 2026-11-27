@@ -24,21 +24,9 @@ public class DipendenteController {
 	public ResponseEntity<DipendenteResponse>salvaOperatore(DipendenteRequest dip)
 	{
 		
-		try {
-			DipendenteResponse d= this.dipServ.salvaDipendente(dip);
-			return ResponseEntity.ok(d);
-			
-		} catch (SQLIntegrityConstraintViolationException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-			
-			if(e.getMessage().contains("Duplicate"))
-			{
-				return ResponseEntity.status(409).body(dip);
-			}
-		}
-		
 	
+				return ResponseEntity.status(409).body(dip);
+		
 		
 	}
 	
