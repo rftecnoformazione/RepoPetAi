@@ -1,0 +1,29 @@
+<%@ page import="it.rf.gestpet.model.Cliente,it.rf.gestpet.model.Dipendente,org.springframework.web.util.HtmlUtils" %>
+<%
+    jakarta.servlet.http.HttpSession sessioneUtente = request.getSession(false);
+    String uriPagina = java.util.Objects.toString(
+            request.getAttribute(jakarta.servlet.RequestDispatcher.FORWARD_REQUEST_URI), request.getRequestURI());
+    boolean areaCliente = uriPagina.startsWith(request.getContextPath() + "/cliente/");
+    Dipendente utenteDipendente = sessioneUtente == null || areaCliente
+            ? null : (Dipendente) sessioneUtente.getAttribute("dipendente");
+    Cliente utenteCliente = sessioneUtente == null || !areaCliente
+            ? null : (Cliente) sessioneUtente.getAttribute("cliente");
+    if (utenteDipendente != null || utenteCliente != null) {
+        String nomeUtente = utenteDipendente != null
+                ? utenteDipendente.getNomeDipendente() + " " + utenteDipendente.getCognomeDipendente()
+                : utenteCliente.getNomeCliente() + " " + utenteCliente.getCognomeCliente();
+        String accountUtente = utenteDipendente != null
+                ? utenteDipendente.getUserDipendente() : utenteCliente.getEmailCliente();
+        String percorsoLogout = utenteDipendente != null ? "/dipendente/logout" : "/cliente/logout";
+%>
+<aside aria-label="Utente connesso" style="width:fit-content; max-width:100%; margin-left:auto; padding:0.75rem; border:1px solid #777; overflow-wrap:anywhere">
+    <strong><%= HtmlUtils.htmlEscape(nomeUtente) %></strong><br>
+    <%= HtmlUtils.htmlEscape(java.util.Objects.toString(accountUtente, "")) %>
+    <% if (utenteDipendente != null && utenteDipendente.getCategoria() != null) { %>
+        <br><%= HtmlUtils.htmlEscape(java.util.Objects.toString(utenteDipendente.getCategoria().getNomeCategoria(), "")) %>
+    <% } %>
+    <form method="post" action="<%= request.getContextPath() + percorsoLogout %>" style="margin-top:0.5rem">
+        <button type="submit">Logout</button>
+    </form>
+</aside>
+<% } %>
